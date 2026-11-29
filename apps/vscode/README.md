@@ -5,7 +5,7 @@
 ## Get started
 
 1. Use **VS Code 1.109 or later on Windows 11 x64**. Install the local OpenAI Codex extension and sign in to it with ChatGPT.
-2. Install the **Pre-Release Version** of Pawmetry from the VS Code Extensions view.
+2. In the VS Code Extensions view, find **Pawmetry Public Preview** by RenzAngelo and click **Install**.
 3. In a trusted local workspace, click **Start Pawmetry** in the status bar and confirm quota access. The desktop companion is included with the extension.
 
 ## What Cat shows

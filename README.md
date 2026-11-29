@@ -23,7 +23,7 @@ The supported target is Windows 11 x64 with the local OpenAI Codex extension for
 
 ## Install and connect
 
-1. Install the **Pre-Release Version** of [Pawmetry in the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=renzangelo.pawmetry). For a manual install, use the [GitHub v0.1.5 VSIX and checksum](https://github.com/RenzAngelo/pawmetry/releases/tag/v0.1.5) with **Extensions → Install from VSIX**.
+1. Find [Pawmetry in the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=renzangelo.pawmetry) and click **Install**. For v0.1.x choose **Install Pre-Release** if VS Code prompts. For a manual install, use the [GitHub v0.1.5 VSIX and checksum](https://github.com/RenzAngelo/pawmetry/releases/tag/v0.1.5) with **Extensions → Install from VSIX**.
 2. In trusted local VS Code, click **Start Pawmetry** in the status bar and confirm live Codex quota access.
 3. The companion connects to Codex. Manage quota access in **Settings → Connections**. Use the tray to hide or exit Pawmetry.
 
