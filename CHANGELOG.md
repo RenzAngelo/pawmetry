@@ -3,6 +3,7 @@
 ## 0.2.0 Public Preview · local release candidate
 
 - Prepare the regular Marketplace install channel while keeping the Public Preview label and quota-only scope.
+- Read local connection permissions through Windows file APIs so validation works without loading the PowerShell Security module.
 
 ## 0.1.6 Marketplace listing update
 

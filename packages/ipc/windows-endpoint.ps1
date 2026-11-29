@@ -22,7 +22,7 @@ $path = Join-Path $directory 'endpoint.json'
 function Assert-Private([string]$Target, [bool]$IsDirectory) {
     $info = Get-Item -LiteralPath $Target -Force
     if ($info.PSIsContainer -ne $IsDirectory -or ($info.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'IPC path' }
-    $acl = Get-Acl -LiteralPath $Target
+    $acl = $info.GetAccessControl()
     if ($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $identity.User.Value) { throw 'IPC owner' }
     $rules = @($acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]))
     if ($rules.Count -ne 1 -or $rules[0].IdentityReference.Value -ne $sid.Value -or
