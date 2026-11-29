@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 Public Preview · local release candidate
+
+- Prepare the regular Marketplace install channel while keeping the Public Preview label and quota-only scope.
+
 ## 0.1.6 Marketplace listing update
 
 - Added installation, quota, privacy, and feedback information to the extension's Details page.

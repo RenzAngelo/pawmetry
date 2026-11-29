@@ -136,7 +136,8 @@ if (process.argv.includes("--package")) {
     await run(process.execPath, [process.env.npm_execpath, "exec", "--yes", "--cache", here(".npm"),
       "--package=@vscode/vsce@4.1.1", "--", "vsce", "package", "--no-dependencies",
       ...(publicRelease ? [] : ["--allow-missing-repository", "--skip-license"]),
-      ...(bundledCompanion ? ["--target", "win32-x64", "--pre-release"] : []), "--out", vsix], { cwd: editor });
+      ...(bundledCompanion ? ["--target", "win32-x64"] : []),
+      ...(bundledCompanion && !publicRelease ? ["--pre-release"] : []), "--out", vsix], { cwd: editor });
   }
   const checksums = await Promise.all((bundledCompanion ? [vsix] : catReview ? [zip] : [zip, vsix]).map(async (path) => {
     const hash = createHash("sha256");
@@ -145,7 +146,8 @@ if (process.argv.includes("--package")) {
   }));
   await writeFile(join(build, "SHA256SUMS.txt"), checksums.join("\n") + "\n");
   if (!catReview || bundledCompanion) await run(ps, ["-NoProfile", "-NonInteractive", "-File", here("tools/audit-preview.ps1"), build,
-    ...(bundledCompanion ? ["-SingleInstall"] : []), ...(catReview ? ["-CatReview"] : []), ...(publicRelease ? ["-PublicRelease"] : [])]);
+    ...(bundledCompanion ? ["-SingleInstall"] : []), ...(catReview ? ["-CatReview"] : []),
+    ...(publicRelease ? ["-PublicRelease", "-RegularChannel"] : [])]);
   console.log(`Local artifacts created in ${build}`);
 }
 

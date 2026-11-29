@@ -2,7 +2,7 @@
 
 ## Windows single-install preview
 
-Install the **Pre-Release Version** of `renzangelo.pawmetry` from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=renzangelo.pawmetry). You can also install the tested GitHub package through **Extensions → Install from VSIX**. In a trusted local window, click **Start Pawmetry** in the status bar and accept the quota prompt. If Codex can't be reached, the meters show unavailable values. Use **Settings → Connections** to turn off quota access or reconnect. That choice survives restarts. Exit any running standalone copy before switching to the bundled companion.
+Install `renzangelo.pawmetry` from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=renzangelo.pawmetry). Version 0.2.0 is packaged for the regular Install button. For v0.1.x choose **Install Pre-Release**. You can also install the tested GitHub package through **Extensions → Install from VSIX**. In a trusted local window, click **Start Pawmetry** in the status bar and accept the quota prompt. If Codex can't be reached, the meters show unavailable values. Use **Settings → Connections** to turn off quota access or reconnect. That choice survives restarts. Exit any running standalone copy before switching to the bundled companion.
 
 The VSIX includes the Windows runtime and uses authenticated local IPC. An explicitly started companion can keep running after VS Code closes. After installing a newer VSIX, click the Pawmetry desktop status item to restart an older bundled companion. The restart prompt explains live quota access. Exit Pawmetry before uninstalling the extension to release the Windows executable and DLL files.
 

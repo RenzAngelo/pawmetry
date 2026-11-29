@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Directory, [switch]$SingleInstall, [switch]$CatReview, [switch]$PublicRelease)
+param([Parameter(Mandatory)][string]$Directory, [switch]$SingleInstall, [switch]$CatReview, [switch]$PublicRelease, [switch]$RegularChannel)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -37,19 +37,19 @@ foreach ($artifact in $artifacts) {
             $packageReader = [IO.StreamReader]::new($archive.GetEntry('extension.vsixmanifest').Open())
             try {
                 $package = [xml]$packageReader.ReadToEnd()
-                $preview = $package.PackageManifest.Metadata.Properties.Property | Where-Object { $_.Id -eq 'Microsoft.VisualStudio.Code.PreRelease' }
-                if ($package.PackageManifest.Metadata.Identity.TargetPlatform -ne 'win32-x64' -or $preview.Value -ne 'true') {
-                    throw 'Single-install VSIX must target Windows x64 and opt into the pre-release channel.'
-                }
+                $preRelease = $package.PackageManifest.Metadata.Properties.Property | Where-Object { $_.Id -eq 'Microsoft.VisualStudio.Code.PreRelease' }
+                if ($package.PackageManifest.Metadata.Identity.TargetPlatform -ne 'win32-x64') { throw 'Single-install VSIX must target Windows x64.' }
+                if ($RegularChannel -and $null -ne $preRelease) { throw 'Regular-channel VSIX must omit the pre-release property.' }
+                if (!$RegularChannel -and $preRelease.Value -ne 'true') { throw 'Expected a pre-release VSIX.' }
             } finally { $packageReader.Dispose() }
             $manifestReader = [IO.StreamReader]::new($archive.GetEntry('extension/package.json').Open())
             try {
                 $manifest = $manifestReader.ReadToEnd() | ConvertFrom-Json
                 if ($manifest.contributes.commands.command -match '^pawmetry\.(nextSimulation|stopSimulation)$') { throw 'Single-install package exposes simulation commands.' }
                 if ($PublicRelease -and ($manifest.publisher -cne 'renzangelo' -or $manifest.name -cne 'pawmetry' -or
-                    $manifest.license -cne 'MIT' -or $manifest.pricing -cne 'Free' -or
+                    $manifest.license -cne 'MIT' -or $manifest.pricing -cne 'Free' -or $manifest.preview -ne $true -or
                     $package.PackageManifest.Metadata.Identity.Publisher -cne $manifest.publisher)) {
-                    throw 'Unexpected public preview publisher, extension name, license or pricing.'
+                    throw 'Unexpected public preview publisher, extension name, license, pricing or Preview label.'
                 }
             } finally { $manifestReader.Dispose() }
         }
